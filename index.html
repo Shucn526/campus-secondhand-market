@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="浙江工业大学之江学院校园二手交易平台：闲置物品发布、分类检索、交易订单与统计分析。"
+    />
+    <title>校园二手交易平台 · 浙江工业大学之江学院</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="assets/logo.png"
+          alt="浙江工业大学之江学院校徽"
+        />
+        <div class="brand-text">
+          <b>浙江工业大学之江学院</b><small>ZHIJIANG COLLEGE</small>
+        </div>
+      </div>
+      <button class="add-main" id="addMain">＋ 发布闲置物品</button>
+      <nav>
+        <button class="nav active" data-view="dashboard">
+          <i>▦</i><span>系统工作台</span>
+        </button>
+        <button class="nav" data-view="records">
+          <i>▤</i><span>商品管理</span>
+        </button>
+        <button class="nav" data-view="orders">
+          <i>▣</i><span>交易订单</span
+          ><em class="nav-badge" id="orderBadge">0</em>
+        </button>
+        <button class="nav" data-view="analytics">
+          <i>⌁</i><span>统计分析</span>
+        </button>
+        <button class="nav" data-view="settings">
+          <i>⚙</i><span>系统设置</span>
+        </button>
+      </nav>
+      <div class="side-title">当前毕业设计课题</div>
+      <div class="project-mini">
+        <i>76</i>
+        <div><b>校园二手交易平台</b><small>校园服务 · Web 全栈</small></div>
+      </div>
+      <button class="nav" id="guideBtn"><i>?</i><span>使用指南</span></button>
+      <div class="side-bottom">
+        <span><i></i><b id="modeText">浏览器演示模式</b></span>
+        <p>
+          SQLite 6 表关联 · 事务与触发器<br />HTML5 · CSS3 · JavaScript ·
+          Python3
+        </p>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="top-title">
+          <small>浙江工业大学之江学院 / CAMPUS SECONDHAND MARKET</small>
+          <h1 id="pageTitle">校园二手交易平台</h1>
+        </div>
+        <div class="top-actions">
+          <div class="global-search">
+            ⌕<input id="globalSearch" placeholder="搜索商品、卖家或编号…" />
+          </div>
+          <button id="exportTop">导出数据</button>
+          <div class="user-chip">
+            <img src="assets/logo.png" alt="校徽" />
+            <div><b>之江学院</b><small>管理员</small></div>
+          </div>
+          <span class="avatar">管</span>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div class="welcome-text">
+            <span>ZHIJIANG COLLEGE · CAMPUS SERVICE</span>
+            <h2>让闲置流转，让校园更绿色。</h2>
+            <p>
+              浙江工业大学之江学院校内二手物品发布、审核、交易与统计分析一体化平台
+            </p>
+            <div class="welcome-tags">
+              <i>教材书籍</i><i>数码产品</i><i>生活用品</i><i>运动器材</i>
+            </div>
+          </div>
+          <img
+            class="welcome-logo"
+            src="assets/logo.png"
+            alt="浙江工业大学之江学院校徽"
+          />
+          <button id="welcomeAdd">＋ 发布新商品 →</button>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="dashboard-grid">
+          <section class="card chart-card">
+            <div class="card-head">
+              <div>
+                <b>商品发布趋势</b><small>按发布日期统计每日新增数量</small>
+              </div>
+              <span>真实日期聚合</span>
+            </div>
+            <canvas id="trendChart" width="700" height="260"></canvas>
+          </section>
+          <section class="card category-card">
+            <div class="card-head">
+              <div><b>商品分类占比</b><small>当前全部挂牌商品</small></div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donutChart" width="240" height="210"></canvas>
+              <div id="legend"></div>
+            </div>
+          </section>
+        </div>
+        <section class="card recent">
+          <div class="card-head">
+            <div><b>最新商品信息</b><small>按录入顺序展示最新 5 条</small></div>
+            <button id="viewAll">查看全部 →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th id="thTitle">物品名称</th>
+                  <th id="thPerson">发布同学</th>
+                  <th>分类</th>
+                  <th>状态</th>
+                  <th id="thValue">物品价格</th>
+                </tr>
+              </thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <div class="dashboard-bottom-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <b>近期交易订单</b><small>联动订单表 records 外键关联</small>
+              </div>
+              <button id="viewOrders">进入订单 →</button>
+            </div>
+            <div class="mini-list" id="dashOrders"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <b>系统操作日志</b><small>operation_logs 审计记录</small>
+              </div>
+              <span>实时更新</span>
+            </div>
+            <div class="mini-list" id="dashLogs"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-records">
+        <div class="section-head">
+          <div>
+            <h2>商品数据管理</h2>
+            <p>
+              支持商品发布、编辑、查看、删除、关键词检索、多条件筛选、分页与 CSV
+              导出。
+            </p>
+          </div>
+          <button class="primary" id="addRecord">＋ 新增商品</button>
+        </div>
+        <section class="card records-card">
+          <div class="toolbar">
+            <div class="search-box">
+              ⌕<input
+                id="searchInput"
+                placeholder="输入物品名称、卖家、编号或备注关键词"
+              />
+            </div>
+            <select id="categoryFilter">
+              <option value="all">全部分类</option>
+            </select>
+            <select id="statusFilter">
+              <option value="all">全部状态</option>
+            </select>
+            <button id="resetFilters">重置</button>
+            <button id="exportBtn">导出 CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>物品名称</th>
+                  <th>发布同学</th>
+                  <th>分类</th>
+                  <th>状态</th>
+                  <th>发布日期</th>
+                  <th>物品价格</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="pageSummary"></span>
+            <div>
+              <button id="prevPage">上一页</button><b id="pageNumber">1</b
+              ><button id="nextPage">下一页</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-orders">
+        <div class="section-head">
+          <div>
+            <h2>交易订单管理</h2>
+            <p>
+              买家下单生成订单，订单完成后由数据库触发器自动将商品置为“已售出”。
+            </p>
+          </div>
+          <button class="primary" id="addOrder">＋ 新建订单</button>
+        </div>
+        <div class="metrics order-metrics" id="orderMetrics"></div>
+        <section class="card">
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>订单编号</th>
+                  <th>商品名称</th>
+                  <th>买家</th>
+                  <th>卖家</th>
+                  <th>成交金额</th>
+                  <th>订单状态</th>
+                  <th>下单日期</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card order-flow-card">
+          <div class="card-head">
+            <div>
+              <b>交易状态流转说明</b
+              ><small>业务闭环：发布 → 审核 → 下单 → 履约完成</small>
+            </div>
+          </div>
+          <div class="flow-steps">
+            <div>
+              <b>1. 发布商品</b>
+              <p>默认“待审核”，填写成色、原价与交易地点</p>
+            </div>
+            <span>→</span>
+            <div>
+              <b>2. 审核上架</b>
+              <p>管理员修改状态为“出售中”，前台可检索</p>
+            </div>
+            <span>→</span>
+            <div>
+              <b>3. 买家下单</b>
+              <p>生成“待确认”订单，记录买卖双方与金额</p>
+            </div>
+            <span>→</span>
+            <div>
+              <b>4. 交易完成</b>
+              <p>订单改为“已完成”，触发器自动更新商品已售出</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="section-head">
+          <div>
+            <h2>统计分析</h2>
+            <p>基于商品分类、交易状态、成交金额与浏览热度多维分析。</p>
+          </div>
+          <button id="analyticsExport">导出分析数据</button>
+        </div>
+        <div class="analytics-grid">
+          <section class="card">
+            <div class="card-head">
+              <b>各分类商品数量</b><span>分类统计</span>
+            </div>
+            <canvas id="barChart" width="650" height="310"></canvas>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <b>交易状态结构</b><span>处理进度</span>
+            </div>
+            <canvas id="statusChart" width="650" height="310"></canvas>
+          </section>
+        </div>
+        <div class="insight-grid" id="insights"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-head">
+          <div>
+            <h2>系统设置</h2>
+            <p>管理数据持久化、备份恢复、服务检测与启停脚本。</p>
+          </div>
+          <span class="safe">LOCAL + SQLITE</span>
+        </div>
+        <div class="settings-grid">
+          <section class="card setting-card">
+            <div class="card-head"><b>运行与存储</b></div>
+            <div class="setting-row">
+              <span>当前模式</span><b id="settingMode">浏览器 localStorage</b>
+            </div>
+            <div class="setting-row">
+              <span>后端接口</span><code>/api/records · /api/orders</code>
+            </div>
+            <div class="setting-row">
+              <span>数据库</span><b>SQLite / data.db（6 表 + 2 视图）</b>
+            </div>
+            <div class="setting-row">
+              <span>默认端口</span><b id="portText"></b>
+            </div>
+            <button class="primary" id="checkServer">重新检查后端</button>
+          </section>
+          <section class="card setting-card school-setting">
+            <div class="card-head"><b>学校与课题信息</b></div>
+            <div class="school-box">
+              <img src="assets/logo.png" alt="校徽" />
+              <div>
+                <b>浙江工业大学之江学院</b>
+                <p>ZHIJIANG COLLEGE, ZHEJIANG UNIVERSITY OF TECHNOLOGY</p>
+                <p>课题编号：76 · 校园二手交易平台</p>
+              </div>
+            </div>
+          </section>
+          <section class="card setting-card">
+            <div class="card-head"><b>数据备份与恢复</b></div>
+            <p>
+              导出的 JSON 包含当前全部商品记录，可用于课程演示前的数据迁移；CSV
+              可直接用 Excel 打开。
+            </p>
+            <button id="backupBtn">备份 JSON 数据</button>
+            <label class="file-label"
+              >导入 JSON 数据<input
+                id="importInput"
+                type="file"
+                accept=".json"
+                hidden
+            /></label>
+            <p>如需恢复初始示例，可在浏览器演示模式下重置数据。</p>
+            <button class="danger" id="resetData">重置演示数据</button>
+          </section>
+          <section class="card setting-card">
+            <div class="card-head"><b>一键启停脚本</b></div>
+            <p>macOS / Linux 终端执行（后台运行，自动记录 PID 与日志）：</p>
+            <pre>
+chmod +x start.sh stop.sh
+./start.sh        # 启动服务
+./stop.sh         # 停止服务</pre>
+            <p>Windows 双击或在 CMD 执行：start.bat 启动，stop.bat 停止。</p>
+          </section>
+        </div>
+      </section>
+
+      <footer>
+        <span>76 · 校园二手交易平台</span
+        ><span>浙江工业大学之江学院 · 数据驱动校园服务</span>
+      </footer>
+    </main>
+
+    <div class="modal" id="modal">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose">×</button
+        ><span class="eyebrow">ZHIJIANG COLLEGE · CAMPUS MARKET</span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+        <div id="modalActions">
+          <button class="primary" id="modalOk">确定</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

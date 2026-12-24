@@ -1,0 +1,1 @@
+# 运行时仅使用 Python 标准库（sqlite3、http.server 等），无需安装第三方依赖。

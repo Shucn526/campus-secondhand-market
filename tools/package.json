@@ -1,0 +1,15 @@
+{
+  "name": "campus-secondhand-market-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development and verification scripts for Campus Secondhand Market",
+  "scripts": {
+    "test": "node smoke.cjs",
+    "capture": "node capture.cjs",
+    "format": "prettier --write ../app.js ../config.js ../style.css ../index.html capture.cjs smoke.cjs screenshots.json package.json"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "prettier": "^3.6.2"
+  }
+}

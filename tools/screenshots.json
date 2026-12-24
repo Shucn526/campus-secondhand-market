@@ -1,0 +1,21 @@
+[
+  {
+    "project": "campus-secondhand-market",
+    "school": "浙江工业大学之江学院",
+    "count": 12,
+    "files": [
+      "01-dashboard.png",
+      "02-product-management.png",
+      "03-product-form.png",
+      "04-product-detail.png",
+      "05-search-filter.png",
+      "06-order-management.png",
+      "07-order-form.png",
+      "08-analytics.png",
+      "09-settings.png",
+      "10-user-guide.png",
+      "11-mobile-dashboard.png",
+      "12-charts.png"
+    ]
+  }
+]
