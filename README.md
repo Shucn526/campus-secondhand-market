@@ -98,7 +98,6 @@ campus-secondhand-market/
 ├── assets/                 # 校徽、favicon 等品牌资源
 ├── sql/                    # 建表、初始化数据与常用查询脚本
 ├── screenshots/            # 桌面端与移动端运行截图
-├── docs/                   # 设计文档、毕业论文、SQL 文档、答辩 PPT 与架构图
 └── tools/                  # 冒烟测试、截图和文档生成脚本
 ```
 
@@ -117,15 +116,6 @@ campus-secondhand-market/
 | PUT    | `/api/orders/{id}`       | 更新订单状态（触发商品状态联动）                        |
 | GET    | `/api/stats`             | 汇总、分类与趋势统计                                    |
 | GET    | `/api/logs`              | 最近 30 条操作日志                                      |
-
-## 文档
-
-- [项目介绍](docs/校园二手交易平台_项目介绍.md)
-- [项目立项文档](docs/校园二手交易平台_项目立项文档.md)
-- [毕业设计文档](docs/校园二手交易平台_毕业设计文档.md)
-- [SQL 目录文档](docs/校园二手交易平台_SQL目录文档.md)
-- [毕业论文](docs/校园二手交易平台_毕业论文.md)
-- [SQL 脚本说明](sql/README.md)
 
 同名 `.docx` 和 `.pptx` 文件位于 `docs/` 下。Word 首次打开后可按 `Ctrl+A`、`F9` 更新目录域；封面个人信息留空，提交前请自行填写。
 
