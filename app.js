@@ -12,7 +12,7 @@ const state = {
   category: "all",
   status: "all",
   busy: false,
-};
+};//核心数据仓库
 let toastTimer;
 const palette = [
   "#0f74b8",
@@ -21,7 +21,7 @@ const palette = [
   "#8b5cf6",
   "#ec4899",
   "#06b6d4",
-];
+];//主题色配置
 const statusColors = ["#f59e0b", "#0f74b8", "#10b981", "#f43f5e"];
 
 function toast(s) {
@@ -30,7 +30,7 @@ function toast(s) {
   t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
-}
+}//弹出消息提示2.4ms消失
 function escapeHtml(s) {
   return String(s ?? "").replace(
     /[&<>"']/g,
@@ -42,7 +42,7 @@ function escapeHtml(s) {
 }
 function formatCurrency(n) {
   return "¥" + (Math.round(Number(n || 0) * 100) / 100).toFixed(2);
-}
+}//价格
 function cacheState() {
   localStorage.setItem(
     "course-data-" + APP_CONFIG.id,
